@@ -1,303 +1,265 @@
 ---
 layout: project
-title: "Should They Have? An Ethical Analysis of the Boeing 737 MAX"
-description: A structured engineering ethics analysis of the 737 MAX and its MCAS flight-control system, applying the Luegenbiehl framework and the ASME Code of Ethics to three "should" questions about transparency, accountability, and self-regulation
-technologies: Engineering Ethics, Luegenbiehl Framework, ASME Code of Ethics, Sociotechnical Systems Analysis, Technical Writing
+title: Boeing 737 Max Ethical Analysis
+description: An ethical analysis of the Boeing 737 Max and its MCAS flight control system using the Luegenbiehl framework and the ASME Code of Ethics
+technologies: Engineering Ethics, Luegenbiehl Framework, ASME Code of Ethics, Technical Writing
 ---
 
-*Will Hutter · Engineering ethics coursework, Cornell University · Fall 2026*
+*Will Hutter · Engineering Ethics, Cornell University · Fall 2026*
 
-On October 29, 2018, Lion Air Flight 610 crashed into the Java Sea minutes after takeoff from Jakarta, killing all 189 people on board. On March 10, 2019, Ethiopian Airlines Flight 302 went down six minutes after leaving Addis Ababa, killing all 157. Both aircraft were brand-new Boeing 737 MAX 8s. In both cases a flight-control program called the Maneuvering Characteristics Augmentation System (MCAS) acted on a faulty angle-of-attack (AOA) reading and pushed the nose down again and again while the pilots fought it.
+## Background
 
-Neither crash was caused by one broken part or one bad decision. The House Transportation and Infrastructure Committee called them "the horrific culmination" of a series of faulty technical assumptions, a lack of transparency, and inadequate oversight. That is what makes the case useful to engineers. Nearly every choice that led to the crashes was made by trained professionals who thought they were doing their jobs, many of them inside a certification process that formally signed off on the airplane as compliant.
+In October 2018, Lion Air Flight 610 crashed into the Java Sea a few minutes after takeoff, killing all 189 people on board. Five months later, in March 2019, Ethiopian Airlines Flight 302 crashed six minutes after takeoff, killing all 157 people on board. Both planes were brand new Boeing 737 Max 8s, and both crashes were caused by the same system: the Maneuvering Characteristics Augmentation System, or MCAS.
 
-This essay works through the case using the structured ethics framework developed by Heinz Luegenbiehl, which I applied over several weeks of coursework. The method begins by identifying ethical issues as *"should"* questions. It then narrows them, establishes facts, states assumptions, clarifies value-laden terms, analyzes the issues against professional codes, and finally weighs real-world constraints and proposes prevention strategies. The aim is not only to say that something went wrong, which is obvious, but to answer three specific questions about who should have acted differently, when, and why.
+The 737 Max was Boeing's answer to the Airbus A320neo, which was taking orders from Boeing's biggest customers. Instead of designing a new plane, Boeing put larger, more fuel efficient engines on the 737, a design that goes back to the 1960s. The 737 sits low to the ground, so the new engines had to be mounted further forward and higher on the wing. This changed how the plane handled. At high angles of attack, the engines made the nose want to pitch up.
 
----
+MCAS was the fix. When it sensed a high angle of attack, it automatically trimmed the horizontal stabilizer to push the nose down so the Max would feel like the older 737NG. This was important to Boeing's business case. If the Max flew like the NG, pilots could switch over with a short computer course instead of simulator training. Boeing had promised Southwest, its largest Max customer, $1 million per plane if simulator training ended up being required.
 
-## 1. Background
+The problem was how MCAS was designed and how it was communicated:
 
-### Why MCAS existed
+- **It relied on one sensor.** MCAS used a single angle of attack (AOA) sensor. If that sensor failed, MCAS could activate when it shouldn't, and it could keep activating over and over.
+- **It got more powerful late in development.** In 2016, Boeing expanded MCAS to work at low speeds and increased how far it could move the stabilizer from 0.6° to 2.5° per activation. Key FAA certification engineers and the people who set pilot training requirements were not aware of this change.
+- **Pilots weren't told about it.** References to MCAS were removed from pilot training materials.
+- **The warning light didn't work on most planes.** The AOA Disagree alert only worked if an airline bought an optional indicator, which only about 20% of customers did. Boeing found this out in 2017 and planned to fix it later.
+- **Safety assumptions were unrealistic.** Boeing's safety assessment assumed pilots would recognize and respond to an MCAS failure within seconds. In reality, a sensor failure set off multiple alarms at once, and the crews couldn't sort it out in time.
 
-Boeing launched the 737 MAX in 2011 as a direct answer to Airbus's re-engined A320neo, which was winning orders from Boeing's largest customers. Instead of designing a new airplane, Boeing chose to fit larger, more fuel-efficient CFM LEAP-1B engines to the 737, an airframe that dates back to the 1960s. The 737 sits low to the ground, so the bigger engines had to be mounted farther forward and higher on the wing. That changed the aircraft's aerodynamics: at high angles of attack the nacelles produced lift ahead of the center of gravity and gave the airplane a tendency to pitch up.
+The certification process also played a role. Under the FAA's delegation program, Boeing employees called Authorized Representatives made many compliance decisions on the FAA's behalf. In a 2016 Boeing survey, nearly 40% of them said they felt undue pressure. Boeing's compliance record wasn't clean either. In 2015 it paid a $12 million FAA penalty over production quality and compliance problems, and in 2021 the FAA fined it another $5.4 million for missing the improvement targets from that agreement.
 
-MCAS was the software fix. When it sensed a high angle of attack, it automatically moved the horizontal stabilizer to push the nose down, so that the MAX would *feel* like the previous 737NG to a pilot. This mattered commercially as much as aerodynamically. If the MAX handled like the NG, pilots already qualified on the 737 could move to it with minimal "differences training" (an iPad course rather than full-motion simulator time). Boeing had promised Southwest Airlines, its largest MAX customer, a payment of $1 million per aircraft if regulators required simulator training. Keeping MCAS in the background was part of the business case for the airplane.
+**Timeline**
 
-### How MCAS changed
+- **2012:** Boeing applies to certify the 737 Max
+- **2016:** MCAS is expanded and references to it are removed from pilot materials
+- **2017:** The FAA certifies the 737 Max and it enters service
+- **October 2018:** Lion Air 610 crashes, killing 189
+- **November 2018:** Boeing and the FAA point pilots to the existing runaway stabilizer procedure. An internal FAA analysis predicts about 15 more fatal crashes over the life of the fleet if MCAS isn't fixed
+- **March 2019:** Ethiopian 302 crashes, killing 157. The Max is grounded worldwide
+- **November 2020:** The Max returns to service after about 20 months
+- **January 2021:** Boeing agrees to pay $2.5 billion to settle a charge of defrauding the FAA
+- **March 2022:** Mark Forkner, the only individual charged, is found not guilty
+- **November 2025:** The criminal case against Boeing is dismissed. The judge writes that the deal "fails to secure the necessary accountability"
 
-The original MCAS was designed for high-speed maneuvers and had limited authority. In 2016, during flight testing, Boeing extended it to low-speed flight and increased the stabilizer movement it could command per activation from 0.6° to 2.5°. The system still relied on a **single** AOA sensor and could re-activate repeatedly after a pilot countered it. According to the DOT Inspector General, FAA flight-test personnel knew about the change, but key FAA certification engineers and the officials who set pilot training levels told investigators they did not.
+## Ethical Issues and Evidence
 
-Two other design facts compounded the risk:
+This analysis follows the Luegenbiehl framework, which starts by listing ethical issues as "should" questions. Ten were identified:
 
-- **The AOA Disagree alert didn't work on most airplanes.** Boeing intended it as a standard feature, but because of a software error it only worked if the airline had bought the optional AOA indicator, which only about 20 percent of customers did. Boeing discovered this in 2017 and planned to fix it in a later software update.
-- **The safety assessment assumed ideal pilots.** Boeing's hazard analysis, following accepted FAA guidance, assumed a crew would recognize an erroneous MCAS activation and respond within a few seconds. The NTSB later found those assumptions did not account for the cascade of simultaneous alerts (stick shaker, airspeed and altitude disagreements, repeated trim) that real crews faced, and that Boeing's simulator hazard tests had not included an AOA sensor failure.
+1. Should companies limit honesty with regulators and customers?
+2. Should companies trade safety for other goals?
+3. Should engineers purposefully hide the use of MCAS?
+4. Should fleet engineers certify pilot training?
+5. Should engineers let business goals shape the design of MCAS?
+6. Should companies discourage whistleblowers?
+7. Should Boeing have blamed pilot error after the first crash?
+8. Should airlines pressure pilots to fly after the crashes?
+9. Should airlines buy the Max mainly for fuel efficiency?
+10. Should airlines plan routes to avoid MCAS problems?
 
-### The organizational setting
+Most of these come back to question 5. The goal of avoiding simulator training shaped what MCAS was, how it was described, and how closely anyone looked at it. Rather than treat it as its own issue, it is the root cause behind the three issues this analysis focuses on:
 
-Under the FAA's Organization Designation Authorization (ODA) program, Boeing employees known as Authorized Representatives (ARs) made many compliance findings on the FAA's behalf. Delegation of this kind has existed in U.S. aviation for decades and grew as FAA resources lagged behind industry growth. The House Committee reported that in a 2016 Boeing survey, nearly 40 percent of ARs said they had experienced undue pressure. The FAA certified the MAX as a *derivative* of the 737-800, an approach the DOT Inspector General found focused scrutiny on individually changed systems rather than on how changes interacted across the whole airplane.
+**Issue 1: Transparency.** *Should Boeing have withheld information about the expanded scope of MCAS?*
+Communication and transparency are what make sure systems integrate well. Hiding MCAS from documentation for regulators prevented checks on how it would integrate with the rest of the plane. None of the other safeguards matter if anything can just be hidden.
 
-Boeing's compliance record was also not clean before the MAX. In 2015 it paid a $12 million civil penalty to settle FAA enforcement cases over production quality and compliance lapses, and agreed to reform its internal compliance systems. In 2021 the FAA assessed an additional $5.4 million because Boeing missed improvement targets under that agreement and some managers had not sufficiently prioritized regulatory compliance.
+**Issue 2: Accountability.** *Should Boeing have blamed pilot error after the first crash?*
+Failures need to be studied honestly so they don't happen again. The time between the two crashes was the last chance to save lives. Without accountability, any system in place to prevent future failures is useless because there is no incentive to fix anything.
 
-### Timeline
+**Issue 3: Self-regulation.** *Should Congress and the FAA have allowed companies to regulate themselves?*
+Issues 1 and 2 are about choices Boeing made. Issue 3 is about why the system made those choices so easy.
 
-| Date | Event |
-|---|---|
-| Jan 2012 | Boeing applies to the FAA for an amended type certificate for the 737 MAX |
-| 2016 | MCAS expanded to low-speed flight; authority raised from 0.6° to 2.5° per activation; references to MCAS removed from pilot training materials |
-| Mar 2017 | FAA certifies the 737 MAX 8; it enters service later that year |
-| 2017 | Boeing learns the AOA Disagree alert works only with the optional AOA indicator |
-| Oct 28, 2018 | On the flight before the crash, a Lion Air crew stops runaway trim using the stabilizer cutout switches; the problem is not fully addressed by maintenance |
-| Oct 29, 2018 | **Lion Air 610 crashes; 189 killed** |
-| Nov–Dec 2018 | Boeing and FAA issue guidance pointing crews to the existing runaway-stabilizer procedure; an internal FAA risk analysis projects roughly 15 more fatal accidents over the fleet's life if MCAS is not fixed |
-| Mar 10, 2019 | **Ethiopian 302 crashes; 157 killed.** The MAX is grounded worldwide within days |
-| Sep 2020 | House Committee final report released |
-| Nov 2020 | FAA clears the MAX to return to service after about 20 months |
-| Dec 2020 | Congress passes the Aircraft Certification, Safety, and Accountability Act |
-| Jan 2021 | Boeing enters a $2.5 billion deferred prosecution agreement on a charge of conspiracy to defraud the FAA |
-| Mar 2022 | Former chief technical pilot Mark Forkner, the only individual charged, is acquitted |
-| Nov 2025 | After Boeing was found to have breached the 2021 agreement and a plea deal was rejected, a federal judge dismisses the criminal case under a non-prosecution agreement, while writing that it "fails to secure the necessary accountability" |
+**Key evidence**
 
----
+*Technical*
+- Moving the engines forward required MCAS so pilots wouldn't need extra training (PBS Frontline, 2021)
+- MCAS authority was increased late in development, but key FAA staff weren't informed (DOT OIG, 2020)
+- MCAS had a single point of failure sensor that could trigger the system and take control from pilots (DOT OIG, 2020)
+- The AOA Disagree alert was optional and only about 20% of customers bought it (DOT OIG, 2020)
+- Boeing's simulator hazard tests didn't include an AOA sensor failure, so pilots were never trained for it (NTSB, 2019)
 
-## 2. Ethical issues, scope, and evidence
+*Individuals*
+- Boeing told the FAA that MCAS was only active in limited situations, which limited the FAA's review (DOT OIG, 2020)
+- Mark Forkner, Boeing's chief technical pilot, asked for MCAS to be removed from pilot manuals. In 2016 he wrote that he had "basically lied to the regulators (unknowingly)" (House Committee, 2020)
+- On the flight before the crash, a Lion Air crew used the trim cutout switches to stop MCAS, but it wasn't fully reported or fixed by maintenance (DOT OIG, 2020)
+- The 737 Max chief project engineer approved MCAS without fully understanding it (House Committee, 2020)
 
-### Identifying the issues
+*Organizations*
+- Avoiding simulator training, and the $1 million per plane penalty, drove how Boeing presented MCAS to the FAA (PBS Frontline, 2021)
+- Nearly 40% of Boeing's Authorized Representatives reported undue pressure (House Committee, 2020)
+- FAA guidance let Boeing assume an ideal pilot response, which put an unrealistic burden on pilots (NTSB, 2019)
+- The legal settlements were made at the company level, and the only person charged was acquitted (DOJ, 2021; AP, 2022)
+- Limited FAA funding pushed the agency to rely on Boeing engineers to certify their own designs (Yates & Murphy, 2019)
 
-The first step of the framework is to list every ethical question the case raises, phrased as a "should," because ethics concerns actions that can seriously affect other people's lives. My initial list covered a wide range of actors:
+## Assumptions and Definitions
 
-1. Should companies limit honesty with regulators and customers? *(ASME Canons 6, 7)*
-2. Should companies trade safety for other goals? *(Canon 1)*
-3. Should engineers purposefully hide the use of MCAS? *(Canon 7)*
-4. Should fleet engineers certify pilot training? *(Canon 2)*
-5. Should engineers let business considerations shape the design of MCAS? *(Canon 6)*
-6. Should organizations discourage whistleblowers? *(Canons 1, 9)*
-7. Should Boeing have blamed pilot error after the first fatal crash? *(Canon 7)*
-8. Should airlines pressure pilots to keep flying after the crashes? *(Canon 1)*
-9. Should airlines adopt MCAS-equipped aircraft primarily for fuel efficiency? *(Canon 8)*
-10. Should airlines plan routes to limit exposure to MCAS failures? *(Canon 1)*
+### Assumptions
 
-### Narrowing the focus
+Some facts are missing, so reasonable assumptions have to be made based on the evidence.
 
-Completeness beats superficiality, so the framework asks you to narrow to a few issues and justify why they matter more than the rest. Several of the questions above turn out to be symptoms of something further upstream. Question 5 (business influence on design) is the root cause behind most of the others: the commercial goal of avoiding simulator training shaped what MCAS was allowed to be, how it was described, and how hard anyone looked at it. Instead of treating it as its own issue, I use it as the lens that runs through the three questions I chose:
+- **Missing fact:** Why the AOA sensor had no redundancy.
+  **Assumption:** Engineers didn't expect MCAS to be used as widely when they designed the sensor setup, and no one went back to check after it was expanded.
+  **Evidence:** MCAS was expanded at the last minute, and the single sensor design never changed.
 
-**Issue A: Transparency.** *Should Boeing have withheld information about the expanded scope of MCAS?*
-Communication and transparency are what let independent parties check how systems integrate. When MCAS was left out of documentation reviewed by FAA training officials and out of pilot manuals, the checks that might have caught the single-sensor vulnerability never had the chance to work. This issue comes first because none of the other safeguards (certification, training, crew response) mean anything if critical information can simply be kept out of view.
+- **Missing fact:** How many Boeing staff felt pressure and didn't report concerns.
+  **Assumption:** Some engineers felt so much pressure that they were afraid of what would happen if they spoke up.
+  **Evidence:** Nearly 40% reported feeling pressure, and there was a $1 million per plane penalty if retraining was required.
 
-**Issue B: Accountability.** *Should Boeing have attributed the first crash to pilot error?*
-Failures are valuable only if they are studied honestly. After Lion Air, the period between the first and second crash was the last chance to prevent more deaths. How Boeing framed the cause determined whether MCAS itself would be fixed or whether the burden would stay on crews. Without accountability, there is no incentive to correct anything, and whatever system is in place to prevent future failures becomes useless.
+- **Missing fact:** Exactly what the earlier Lion Air crew experienced when they recovered the plane.
+  **Assumption:** Not every MCAS failure can be saved, even with good pilots.
+  **Evidence:** Boeing's simulations weren't realistic. The earlier crew may have had more time to react, and the Ethiopian crew followed the procedure and still couldn't recover.
 
-**Issue C: Self-regulation.** *Should Congress and the FAA have allowed manufacturers to effectively regulate themselves?*
-This is the systemic question. Issues A and B are about choices Boeing made; Issue C asks why the structure made those choices so easy. It connects to regulatory capture, competitive pressure, and the global reach of FAA certification decisions.
+- **Missing fact:** How much Boeing engineers were regulating their own designs.
+  **Assumption:** Engineers reviewed their own designs less closely than an independent regulator would have.
+  **Evidence:** The FAA let Boeing engineers certify their own work, and the design failed.
 
-### Key evidence
+- **Missing fact:** Whether executives were rewarded for pushing the plane through.
+  **Assumption:** Executives were rewarded for getting the plane out quickly without new training requirements.
+  **Evidence:** Executives pushed hard to get the plane to market, and avoiding retraining was worth $1 million per plane.
 
-The facts I relied on fall into three categories, as the framework recommends.
+### Definitions
 
-**Material (technical) facts**
-- Moving the engines forward and up created the pitch-up tendency that MCAS was meant to mask, so that pilots would not need extra training *(PBS Frontline, 2021)*.
-- MCAS authority was increased late in development, giving it far more control of the aircraft, and key FAA certification personnel were not informed *(DOT OIG, AV2020037, 2020)*.
-- MCAS took its input from a single AOA sensor, a single point of failure that could trigger the system and take control from the pilots *(DOT OIG, 2020)*.
-- The AOA Disagree alert functioned only with an optional indicator that about 20 percent of customers bought, limiting the diagnostic information available to most crews *(DOT OIG, 2020; House Committee, 2020)*.
-- Boeing's simulator hazard tests did not include an AOA sensor failure, so the failure mode that caused both crashes was never trained *(NTSB ASR-19-01, 2019)*.
+The same words meant different things to different people in this case. How each word is defined changes the ethical judgment.
 
-**Individual facts**
-- Boeing described MCAS to the FAA as a narrow extension of the existing speed-trim system that would activate only in limited conditions, which reduced the FAA's scrutiny of it *(DOT OIG, 2020)*.
-- Mark Forkner, Boeing's chief technical pilot for the MAX, asked that references to MCAS be removed from pilot materials. In 2016 he described MCAS behavior in the simulator as "egregious" and wrote that he had "basically lied to the regulators (unknowingly)" *(House Committee, 2020; PBS Frontline, 2021)*.
-- The Lion Air crew on the flight before the crash used the stabilizer trim cutout switches to stop the uncommanded trim, but the event was not fully reported or resolved by maintenance *(DOT OIG, 2020)*.
-- The 737 MAX chief project engineer approved MCAS without fully understanding it, according to the House Committee *(House Committee, 2020)*.
+**Good**
+- Boeing: produces profit
+- Families: protects the safety of customers
+- FAA: increases reliability and transparency
 
-**Organizational facts**
-- On March 19, 2019, the Secretary of Transportation asked the Inspector General for a full factual history of the MAX certification, which documented errors across Boeing and the FAA *(DOT OIG, 2020)*.
-- Training goals drove how Boeing presented MCAS to the FAA. The $1 million-per-aircraft Southwest penalty biased the whole effort toward minimizing MCAS *(PBS Frontline, 2021; House Committee, 2020)*.
-- Nearly 40 percent of Boeing's Authorized Representatives reported undue pressure in a 2016 survey *(House Committee, 2020)*.
-- FAA guidance allowed Boeing to assume an ideal pilot response, which put an unrealistic burden on crews *(NTSB ASR-19-01, 2019)*.
-- The criminal resolutions, a deferred prosecution agreement and later a non-prosecution agreement, settled matters at the corporate level, and the only individual prosecuted was acquitted *(DOJ, 2021; AP, 2022, 2025)*.
-- Decades of constrained FAA budgets pushed the agency toward relying on manufacturer engineers to certify their own designs, and the broader history of engineering standards shows how much technical rule-making has been delegated to private, consensus-based bodies since the founding of organizations like ISO after World War II *(Yates & Murphy, 2019)*.
+If "good" means profitable, hiding MCAS was a good decision until the first crash. Under the other two definitions, it never was.
 
----
+**Safe**
+- Boeing: safe under ideal conditions
+- Families: safe in any possible operating condition
+- FAA: safe with an extremely high degree of certainty
 
-## 3. Assumptions and definitions
+By Boeing's definition, MCAS was safe because a perfect pilot could recover. By the families' definition, it clearly wasn't. One sensor failure caused so many alarms that real pilots couldn't respond in time.
 
-### Reasonable assumptions
+**Clear**
+- Boeing: providing information when asked
+- Families: clearly communicating the dangers
+- FAA: being proactive about communication
 
-Facts are always missing. The framework asks you to name the gaps and make reasonable, evidence-based assumptions instead of quietly filling them in. Five gaps matter most here.
+If being clear only means answering questions, Boeing could argue it did its job since the information existed somewhere. If it means being proactive, Boeing failed.
 
-| Missing fact | Reasonable assumption | Supporting evidence |
-|---|---|---|
-| Why the AOA input to MCAS had no redundancy | The sensor architecture was set when MCAS was a narrow, high-speed function. When its scope expanded, no one reopened the question of whether one sensor was still adequate. | MCAS was expanded late in development; the single-sensor design stayed the same. |
-| How many Boeing employees felt pressure but stayed silent | Some engineers felt enough pressure that they feared retaliation for raising concerns. | Nearly 40 percent of ARs reported undue pressure; a $1 million-per-plane penalty hung over any outcome that required simulator training. |
-| Exactly what the earlier Lion Air crew experienced and why they recovered | Not every MCAS activation can be saved, even by skilled pilots. The earlier crew may have had more altitude, time, or help (a third pilot in the cockpit) than the crews that crashed. | Boeing's simulations did not reflect real failure conditions; the Ethiopian crew used the cutout procedure and still could not recover. |
-| How much regulatory work Boeing engineers were effectively doing on their own designs | Engineers reviewed their own designs less rigorously than an independent regulator would have. | FAA delegation under ODA; reduced FAA technical capacity; the design failed. |
-| Whether executive incentives rewarded schedule and cost over safety | Leadership was rewarded, directly or indirectly, for delivering the MAX quickly and without new training requirements. | Executives pushed hard to get the plane to market; training avoidance had a direct dollar value. |
+**Accountability**
+- Boeing: saying sorry once proven wrong legally
+- Families: reparations and steps to prevent future accidents
+- FAA: steps and systemic reform to prevent future accidents
 
-These assumptions shape the analysis in a specific way. They point responsibility toward *structures* (sensor architecture decisions that were never revisited, incentive systems, delegated oversight), not only toward the individuals who happened to be in the room.
+By Boeing's definition, it didn't need to admit anything after Lion Air because nothing had been proven. By the other definitions, accountability starts as soon as there is evidence of a problem.
 
-### Clarifying value-laden terms
+**Effective**
+- Boeing: does the job required and no more
+- Families: always does the job
+- FAA: fulfills all regulations
 
-Ethical judgments depend on words like "safe" and "accountable," and the people involved in this case used them very differently. Below are five terms as Boeing, crash victims' families, and the FAA might reasonably define them, based on their actions and statements, followed by the definition this essay uses.
+MCAS was effective to Boeing because it made the Max fly like the NG. It was effective to the FAA because the plane passed certification. It was only ineffective by the families' definition, and that is the one that matters when a system can take control of the plane.
 
-**"Good"**
-- *Boeing:* what produces profit and keeps the program on schedule.
-- *Families:* what protects the safety of the people on board.
-- *FAA:* what increases reliability and transparency in the system.
+Boeing's definitions are all based on the bare minimum. The families' definitions are based on real outcomes. If these words just mean compliance, engineers will keep deferring to management and companies will keep regulating themselves. This analysis uses the broader definitions because the ASME Code does too. Canon 1 is about the public's safety, not just passing regulations.
 
-If "good" means profitable, minimizing MCAS was a good decision until the first crash. Under either of the other definitions it was not. **Working definition:** a good engineering decision is one that serves the people who bear its risks, with commercial benefit as a legitimate but secondary goal.
+## Ethical Analysis
 
-**"Safe"**
-- *Boeing:* safe under ideal or assumed conditions, including a textbook pilot response.
-- *Families:* safe in any reasonably foreseeable operating condition.
-- *FAA:* safe to an extremely high, quantified degree of certainty.
+The ASME Code of Ethics says engineers should use their skills to improve human welfare and should be honest and impartial, serving both their employers and the public. The canons most relevant to this case are:
 
-This term carries the most weight in the case. Under Boeing's working definition, MCAS was arguably safe, because a pilot who instantly recognized runaway trim and flipped the cutout switches could recover. Under the families' definition it plainly was not: a single sensor failure produced a cockpit full of conflicting alarms that real crews could not sort out in time. The FAA's definition sits in between, but it is only as good as the assumptions fed into the probability analysis. **Working definition:** a system is safe when it stays controllable by realistically trained crews under foreseeable failures, including failures of the system's own inputs.
+- **Canon 1:** Hold paramount the safety, health, and welfare of the public
+- **Canon 2:** Perform services only in areas of competence
+- **Canon 4:** Act as faithful agents for employers and avoid conflicts of interest
+- **Canon 7:** Issue public statements only in an objective and truthful manner
 
-**"Clear" (transparent)**
-- *Boeing:* providing technically accurate information when asked.
-- *Families:* clearly communicating dangers to everyone who could be affected, without waiting to be asked.
-- *FAA:* proactively bringing system changes to the regulator's attention.
+### Issue 1: Should Boeing have withheld information about extending the scope of MCAS?
 
-If transparency only means answering the questions regulators think to ask, Boeing can argue it met its obligations, since much of the information about MCAS existed somewhere in its submissions. If transparency means proactive disclosure of safety-critical changes, Boeing clearly fell short. **Working definition:** proactive, understandable disclosure of safety-critical information to every party whose decisions depend on it.
+**Stakeholders**
+- Primary: pilots, passengers, FAA
+- Secondary: other engineers, families of crash victims
+- Decision makers: Boeing's chief engineers and technical pilots
 
-**"Accountability"**
-- *Boeing:* apologizing once wrongdoing is legally proven.
-- *Families:* reparations, plus concrete steps that prevent future accidents.
-- *FAA:* systemic reform that prevents future accidents.
+**Conflict:** Canon 7 (truthfulness) and Canon 1 (safety) clashed with Canon 4 (company interests). Being honest about MCAS could have led to simulator training and the Southwest penalty. Canon 2 also applies, since the chief project engineer approved MCAS without fully understanding it.
 
-Under Boeing's definition, its conduct after Lion Air looks defensible: nothing had been proven, so nothing needed to be admitted. Under the families' or the FAA's definition, accountability begins with honest investigation, before legal proof, because its purpose is prevention. **Working definition:** accepting responsibility for understanding and correcting a failure, starting at the moment there is credible evidence of one.
+**Hierarchy:** Canon 1 comes above everything else. Also, Canon 4 doesn't actually support hiding MCAS. A faithful agent doesn't help their employer hide a hazard that will end up killing people and costing the company billions. The $2.5 billion settlement and 20 month grounding show that hiding MCAS didn't even help Boeing.
 
-**"Effective"**
-- *Boeing:* does the job required and no more.
-- *Families:* always does the job.
-- *FAA:* satisfies all applicable regulations.
+**Answer:** No. Boeing should have told the FAA certification engineers, training evaluators, and airlines about the expanded MCAS, and made sure pilots knew it existed. Having the information buried somewhere isn't the same as being transparent.
 
-MCAS was "effective" by Boeing's standard: it made the MAX handle like an NG in the certification envelope. It was "effective" by the FAA's standard too, since the airplane was found compliant. It failed only by the families' standard, which is the one that matters when a system has authority over the aircraft. This gap between compliance and real-world performance runs through the whole case.
+### Issue 2: Should Boeing have swept the cause of the first crash under the rug by blaming pilot error?
 
-The pattern across all five terms is consistent. Boeing's definitions are narrow and tied to legal or contractual minimums. The families' definitions are broad and tied to outcomes. Which set you adopt largely determines the verdict. If these words mean mere compliance, engineers defer to hierarchy and industry self-regulation continues. If they are defined ethically and publicly, engineers have to uphold safety independently, which calls for broader public accountability and deeper changes in corporate responsibility. This essay uses the broader definitions because the ASME Code itself does: its first canon is about the *public's* safety, not regulatory compliance.
+**Stakeholders**
+- Primary: pilots, future passengers
+- Secondary: the public, family members
+- Decision makers: Boeing leadership and crash investigators
 
----
+**Conflict:** Canon 7 requires truthful public statements and Canon 1 puts safety first. Pointing pilots to the runaway stabilizer procedure was technically true, since cutting off trim power can stop MCAS. But it put the blame on pilots and made it seem like the plane didn't need to be fixed. That protected Boeing (Canon 4) at the expense of truth and safety.
 
-## 4. Ethical analysis
+The evidence against blaming the pilots was strong. MCAS kept activating from one bad sensor while multiple other alarms went off. The FAA's own analysis predicted around 15 more fatal crashes if MCAS wasn't fixed. The Ethiopian crew did use the cutoff switches, but then couldn't turn the manual trim wheel at high speed.
 
-### Refining the questions
+**Hierarchy:** Truth (Canon 7) and safety (Canon 1) were harmed by prioritizing company loyalty (Canon 4) when the hierarchy should have been the other way around.
 
-The framework asks that each issue be stated as specifically as possible, name who actually holds decision-making authority, and reflect structural factors like regulatory capture and competitive pressure. Refined, the three questions become:
+**Answer:** No. After Lion Air, Boeing should have identified MCAS as a cause, pushed for a fix right away, and made sure every Max pilot understood the failure. Blaming the pilots delayed the fix that could have saved the 157 people on Ethiopian 302.
 
-- **A.** Before the MAX entered service, should the Boeing engineers and technical pilots responsible for MCAS documentation have disclosed the 2016 expansion of MCAS's authority and operating range to FAA certification engineers, FAA training evaluators, and airlines, even though disclosure risked triggering simulator training requirements and contractual penalties?
-- **B.** In the months after Lion Air 610, should Boeing's leadership and engineers have framed the accident around crew response to a "runaway stabilizer," rather than openly identifying MCAS's single-sensor design as a cause?
-- **C.** Should Congress and FAA leadership have kept a certification structure in which manufacturer-employed Authorized Representatives make compliance findings on their own company's designs under schedule and cost pressure?
+### Issue 3: Should Congress have allowed companies to regulate themselves?
 
-### The relevant canons
+**Stakeholders**
+- Primary: FAA, engineers
+- Secondary: pilots, passengers
+- Decision makers: Congress
 
-The ASME Code of Ethics opens with three fundamental principles. Engineers use their knowledge for the enhancement of human welfare. They are honest and impartial, serving with fidelity their employers *and* the public. And they strive to increase the competence and prestige of the profession. Four of its canons do most of the work in this case:
+**Conflict:** Self-regulation puts Canon 1 (safety) directly against Canon 4 (company) for the same person. An Authorized Representative is paid by Boeing, reviewed by Boeing managers, and working on Boeing's schedule, but is also supposed to make fair decisions for the public. It's hard to be impartial when your employer is the one you're judging.
 
-- **Canon 1:** Engineers shall hold paramount the safety, health, and welfare of the public.
-- **Canon 2:** Engineers shall perform services only in areas of their competence.
-- **Canon 4:** Engineers shall act as faithful agents or trustees for each employer or client, and avoid conflicts of interest.
-- **Canon 7:** Engineers shall issue public statements only in an objective and truthful manner.
+**Hierarchy:** This decision pits Canon 1 against Canon 4 directly, when they wouldn't need to be if regulators were separate. Engineers should still put safety first, but a system that makes thousands of engineers face this conflict every day under pressure is going to fail eventually.
 
-Other engineering codes state the honesty obligation even more directly. The NSPE Code, for example, has a separate canon requiring engineers to avoid deceptive acts. In what follows, I treat truthfulness and non-deception together as the honesty obligation.
+**Answer:** No, not the way it was set up. Some delegation is probably necessary since the FAA can't review everything on modern aircraft. But engineers shouldn't make safety-critical decisions on their own company's designs without independent review, protection from pressure, and an FAA with enough expertise to know what to look for.
 
-### Issue A: Withholding the expanded scope of MCAS
+### Does the hierarchy always apply?
 
-**Stakeholders.** *Primary:* pilots, who were expected to diagnose a system they had never been told existed; passengers; and the FAA, whose oversight depended on accurate submissions. *Secondary:* other Boeing engineers who relied on documentation being complete, and the families of crash victims. *Decision-makers:* Boeing's chief project engineer, the technical pilots who interfaced with FAA training evaluators, and the managers who approved what went into submissions and manuals.
+Canon 1 always comes first for life-critical systems. Public safety always outranks company loyalty when lives are at stake. What was specific to this case was how strong the conflict was. The training penalty, the race against Airbus, and self-regulation made the conflict much worse than it would be with a better system.
 
-**Conflict.** Canon 7 (truthfulness) and Canon 1 (public safety) pointed toward full disclosure. Canon 4, read as loyalty to the company's commercial interest, pointed toward minimizing MCAS so the airplane could keep its common type rating and Boeing could avoid the Southwest penalty. Canon 2 enters as well: the House Committee found that the chief project engineer approved MCAS without fully understanding it, which means at least one person signing off was working beyond what they actually knew.
+## Constraints and Solutions
 
-**Hierarchy.** Canon 1 takes precedence. The ASME Code's interpretive criteria say engineers shall not approve plans or specifications that are not of a design safe to the public. More importantly, Canon 4 does not actually conflict with Canons 1 and 7 when read properly. A *faithful* agent does not help an employer hide a hazard that will eventually kill people and cost the company billions. The $2.5 billion criminal resolution, a 20-month grounding, and lasting damage to Boeing's reputation show that concealment served no one's real interest, including Boeing's. The conflict was between public safety and a short-term schedule and cost target, and that is not a close call.
+### Constraints
 
-**Answer.** Yes, they should have disclosed it. Under the working definition of transparency (proactive disclosure to everyone whose decisions depend on the information), the people responsible for MCAS documentation had an obligation to flag the 2016 changes directly to FAA certification engineers and training evaluators, and to make sure pilots knew the system existed. This holds even though the information may have existed somewhere in Boeing's technical files. Information that is technically available but effectively buried does not meet the standard.
+The answers above are the ideal, but real engineers deal with constraints that make it hard to act. These don't remove responsibility, but they help explain why people didn't act and where prevention should focus.
 
-### Issue B: Attributing the first crash to pilot error
+- **Pressure and job security:** Schedule and cost were top priority, and refusing to sign off on something could have ended a career. The survey shows this fear was common.
+- **Unclear responsibility:** Delegation made it unclear who was responsible for what. Engineers could assume that meeting minimum requirements was enough, even if it wasn't ethically. When everyone assumes someone else is the final check, no one is.
+- **Information silos:** MCAS involved flight controls, aerodynamics, safety, and training. Engineers working on one part didn't see the others. Forkner has said he wasn't told about the 2016 changes.
+- **Company culture:** Boeing's culture discouraged challenging management. The House Committee described a shift from an engineering focus to a financial focus after the McDonnell Douglas merger.
+- **Competition:** The A320neo, the promise to avoid simulator training, and production targets all pushed for speed.
+- **Assumed oversight:** Since FAA certification is trusted around the world, engineers may have assumed someone else would catch a serious problem.
 
-**Stakeholders.** *Primary:* every pilot then flying the MAX, and every future passenger, because the time between the two crashes was when lives could still be saved. *Secondary:* the public's trust in aviation and the families of Lion Air victims. *Decision-makers:* Boeing leadership and the engineers supporting the accident investigation, alongside the investigating authorities.
+### Solutions
 
-**Conflict.** Canon 7 requires objective and truthful public statements. Canon 1 requires that the public's safety come first. Pointing to the existing runaway-stabilizer checklist was technically defensible, since cutting out electric trim *can* stop MCAS. But it shifted the burden to crews and implied the airplane did not need a fix. That protected Boeing's legal and commercial position (Canon 4, read narrowly) at the expense of honesty and safety.
+**Individual**
+- Ethics training focused on conflicts between company loyalty and public safety, including how to escalate concerns
+- Documenting safety concerns and the reasoning behind design changes, so problems are harder to ignore and the engineer who raised them is protected
+- Building professional networks outside the company for support and a reality check
+- Only approving systems you fully understand, as Canon 2 requires
 
-The evidence against the pilot-error framing was strong. MCAS repeatedly re-activated from a single faulty sensor, alongside a cascade of other warnings. The FAA's own internal risk analysis after Lion Air projected roughly 15 more fatal accidents over the fleet's life without a fix. And the Ethiopian crew did reach for the cutout switches, then found the manual trim wheel nearly impossible to turn at high speed.
+**Organizational**
+- A safety review board outside the program's management that can stop certification
+- Required re-reviews whenever a safety-critical system changes, including sensors, hazard ratings, and training. This would have caught MCAS growing while the single sensor stayed the same
+- Real whistleblower protections and follow-through on reports
+- Making safety part of how leaders are evaluated and paid, not just schedule and cost
 
-**Hierarchy.** Truth (Canon 7) and safety (Canon 1) both outrank company loyalty here. In this case the usual ordering was reversed: loyalty was put ahead of truth and safety, which is the opposite of what the code requires. Under the working definition of accountability, responsibility starts when there is credible evidence of a failure, not when a court confirms it.
+**Systemic**
+- Independent FAA review of safety-critical systems, with enough funding and staff to keep that expertise. The Aircraft Certification, Safety, and Accountability Act of 2020 was a step in this direction
+- International regulators doing their own reviews instead of relying on one country's decision, like they did before the Max returned to service
+- Requiring that pilot response assumptions be tested in realistic scenarios with multiple alarms, as the NTSB recommended
+- Industry-wide standards for disclosure and training so safety isn't a competitive disadvantage. A deal like the $1 million "no simulator" promise shouldn't be possible for a flight control system
+- Real accountability for the people behind decisions, not just company-level settlements
 
-**Answer.** No. After Lion Air, Boeing should have openly identified MCAS's design as a contributing cause, pushed for immediate interim restrictions or a fix, and made sure every MAX crew understood the failure mode in detail. Framing a known design vulnerability as a crew performance problem delayed the corrective action that might have saved the 157 people aboard Ethiopian 302.
+## Conclusion
 
-### Issue C: Allowing the industry to regulate itself
+All three questions have the same answer. Boeing should not have hidden the expanded MCAS, because truth and safety come before avoiding training costs. Boeing should not have blamed pilot error after Lion Air, because accountability starts when there is evidence, not when there is legal proof, and that was the time when lives could still be saved. Congress and the FAA should not have let manufacturers regulate themselves, because that system created the exact conflict the ASME Code warns against.
 
-**Stakeholders.** *Primary:* FAA staff and Boeing engineers serving as Authorized Representatives, who held the conflicting roles. *Secondary:* pilots and passengers worldwide, since many foreign regulators had historically relied on FAA certification. *Decision-makers:* Congress, which sets FAA funding and authority, and FAA leadership, which designs and oversees delegation.
+The biggest takeaway is how much definitions matter. Almost everyone involved could say, by some definition, that MCAS was safe, clear, effective, and compliant. The gap between those definitions and what the public expects is what cost 346 lives. Canon 1 means engineers hold the public's definition of safety paramount, not the one that fits the schedule.
 
-**Conflict.** Delegation puts Canon 1 and Canon 4 in direct conflict inside a single person. An AR is paid by Boeing, evaluated by Boeing managers, and working on Boeing's schedule, and at the same time is supposed to make impartial findings on the public's behalf. The ASME Code's fundamental principle of being "honest and impartial" is very hard to sustain when your employer is also the party you are judging. The House Committee documented cases where FAA management sided with Boeing over the findings of the agency's own technical experts, which is what regulatory capture looks like in practice.
+This case also shows that good individuals aren't enough. Pressure, silos, and unclear responsibility are normal in large companies. Ethics has to be built into the system the same way redundancy is built into a flight control system. A safety-critical system shouldn't depend on one sensor, and an ethical system shouldn't depend on one engineer speaking up.
 
-**Hierarchy.** This question differs from A and B because the conflict is *built into the structure*. Individual engineers can and should still put Canon 1 first. But a system that forces thousands of engineers to resolve the same conflict, every day, under pressure, will produce failures. The point is not that delegated engineers are dishonest. It is that the system never needed to pit safety against employer loyalty in the first place. If regulators were independent, those two canons would rarely collide.
-
-**Answer.** No, not in the form that existed. Some delegation is probably unavoidable, given the technical depth of modern aircraft and the FAA's limited staff. But Congress and the FAA should not have allowed a structure in which manufacturer employees made safety-critical findings without independent technical review, effective protection from management pressure, and an FAA with enough expertise to know which questions to ask.
-
-### Is the hierarchy universal?
-
-The framework asks whether the precedence chosen applies always or only to this case. I conclude that **Canon 1's precedence is universal in life-critical engineering**: public safety always outranks employer interest when people's lives depend on the system. What is case-specific is *how sharply* the canons conflicted. In the MAX case, commercial incentives (the training penalty, the race with Airbus) and structural conditions (delegated oversight, derivative certification) made the conflict unusually sharp. Engineers in better-designed systems face these tradeoffs less often and less intensely. That observation leads directly to the last two steps of the framework.
-
----
-
-## 5. Constraints and solutions
-
-### Practical constraints
-
-The answers above describe what *ideally* should have happened. Real engineers work under constraints that limit what any one person can do, and an honest analysis has to account for them. These constraints don't erase responsibility, but they help explain why reasonable people failed to act, and they show where prevention efforts should focus.
-
-**Organizational pressure and job security.** Engineers worked in a culture where schedule and cost were urgent and dissent was costly. Formally objecting to how MCAS was characterized, or refusing to sign off on documentation, could have been a career-ending decision. The survey data on undue pressure suggests this fear was common, not hypothetical.
-
-**Regulatory ambiguity and diffused responsibility.** Delegation blurred who was responsible for what. An engineer could reasonably believe that meeting the FAA's minimum requirements, as interpreted by Boeing's own ARs, was enough, even if it fell short ethically. When everyone assumes someone else is the final check, no one is.
-
-**Information silos and limited influence.** MCAS cut across flight controls, aerodynamics, the safety assessment, and pilot training. Engineers working on one subsystem often lacked visibility into the others. The technical pilot who described MCAS to the FAA, for example, has maintained he was not told about the 2016 changes. Individuals with partial information may have doubted that their concerns were valid, or believed they would be dismissed.
-
-**Hierarchical culture.** A culture that rewards conformity discourages engineers from challenging management decisions or established practice. The House Committee's account of how Boeing's culture shifted from an engineering focus toward a financial one after the McDonnell Douglas merger describes exactly this kind of environment.
-
-**Economic and competitive pressure.** The A320neo threat, the commitment to avoid simulator training, and production-rate targets all pushed toward speed. Each of these pressures was legitimate business reasoning taken alone. Together they narrowed what engineers felt free to question.
-
-**Assumed global oversight.** Because the FAA's certification carried weight worldwide, engineers may have assumed that if a serious problem existed, someone else (another regulator, another review) would catch it. That diluted each person's sense of individual responsibility.
-
-### Prevention at three levels
-
-The final step of the framework asks which strategies could have *prevented* these problems, at the individual, organizational, and systemic levels. Each should target one of the constraints above.
-
-**Individual level**
-- *Ethics training aimed at the actual conflict.* Engineers need training specifically on conflicts between employer loyalty and public safety, including practice in escalating concerns through formal channels and knowing when an obligation to the public overrides an instruction. This targets the job-security and conformity constraints by making ethical dissent a practiced skill instead of a one-time gamble.
-- *Documentation habits.* Writing down safety concerns, assumptions, and the reasoning behind design changes creates a record that is harder to ignore and protects the engineer who raised the issue. Had the rationale for leaving the single-sensor architecture unchanged after the 2016 expansion been recorded, it would have invited the question nobody asked.
-- *Professional networks.* Connections outside the immediate chain of command, such as professional societies, mentors, and peers at other firms, counter professional isolation and give engineers a reality check when internal pressure distorts what seems normal.
-- *Competence boundaries.* Engineers who approve a system should be able to explain how it fails. Canon 2 is not satisfied by signing off on something you don't fully understand.
-
-**Organizational level**
-- *Independent safety review with real authority.* A safety review board that reports outside the program's management chain and can halt certification would directly address hierarchical pressure. Its job is to ask "what happens when this input is wrong?" for every system with control authority.
-- *Information transparency across teams.* Any change to a safety-critical system's authority or operating envelope should trigger mandatory re-review of the assumptions built on it, including sensor architecture, hazard classification, and training. This targets information silos, the gap that let MCAS grow while its single-sensor design stayed fixed.
-- *Strong whistleblower protections.* Confidential reporting channels with genuine protection from retaliation, and visible follow-through on reports, would lower the cost of dissent.
-- *Cultural and incentive changes.* As long as executive and program incentives reward schedule and cost while safety is treated as a constraint to be satisfied, the same pressures will return. Safety performance has to show up in how leaders are evaluated and paid.
-
-**Systemic level**
-- *Regulatory independence.* Delegation should be restructured so that findings on safety-critical systems require independent FAA technical review, and the FAA needs funding and staff to keep that expertise in-house. The Aircraft Certification, Safety, and Accountability Act of 2020 moved in this direction by tightening oversight of delegated work, adding whistleblower protections, and requiring disclosure of safety-critical information. Whether it is enough depends on enforcement and funding.
-- *International coordination.* After the grounding, regulators in Europe, Canada, and elsewhere insisted on their own reviews before allowing the MAX to return. Formalizing that independent scrutiny means a single country's certification decision is no longer a single point of failure for the world's fleet.
-- *Realistic human-factors standards.* Certification guidance should require that assumptions about pilot response be validated against realistic, multi-alert failure scenarios, as the NTSB recommended, instead of assuming a textbook reaction.
-- *Taking safety out of competition.* Industry-wide agreements and regulations that hold all manufacturers to the same disclosure and training standards would keep safety from becoming a competitive disadvantage. A promise like a $1 million-per-aircraft "no simulator" guarantee should not be possible for a system with authority over flight controls.
-- *Meaningful accountability.* Corporate settlements that do not reach the decisions behind the conduct weaken deterrence. When a federal judge approving the final resolution in 2025 wrote that it failed to secure the accountability needed to protect the flying public, it showed this gap is still open.
-
----
-
-## 6. Conclusion
-
-All three "should" questions get the same answer, and for connected reasons. Boeing should not have withheld the expanded scope of MCAS, because truthfulness and public safety outrank a training-cost target, and because a faithful agent does not help an employer bury a hazard. Boeing should not have framed Lion Air as a pilot-error event, because accountability starts with credible evidence, not with legal proof, and the months between the crashes were when lives could still be saved. And Congress and the FAA should not have allowed a certification structure that made engineers referee their own employer's work under pressure, because that structure manufactured exactly the conflict the ASME Code warns against.
-
-The broader lesson for engineers is about definitions. Nearly everyone involved could say, by some definition, that MCAS was safe, the documentation was clear, the system was effective, and the certification was compliant. The case shows how wide the gap between those narrow definitions and the public's understanding of the same words can grow, and what it costs when it does. Canon 1 says engineers hold the public's safety paramount. That means the public's definition of safety, not the one that fits the schedule.
-
-The MAX case also shows that individual virtue is necessary but not sufficient. The constraints these engineers faced (pressure, silos, diffused responsibility, an assumption that someone else would catch the problem) are the normal conditions of work in large organizations. Ethical engineering has to be designed into the structure the same way redundancy is designed into a flight-control system. A safety-critical system should not depend on one sensor, and an ethical system should not depend on one engineer being brave.
-
----
-
-### References
+## References
 
 - Associated Press. "Former Boeing test pilot found not guilty of deceiving FAA." March 23, 2022.
 - Associated Press / NPR. "Boeing won't face criminal charge over 737 Max crashes that killed hundreds of people." November 7, 2025.
-- American Society of Mechanical Engineers. *Code of Ethics of Engineers* (Society Policy P-15.7) and *Criteria for Interpretation of the Canons*.
-- Federal Aviation Administration. "Boeing to Pay $6.6 Million in Penalties to FAA." February 25, 2021.
-- Luegenbiehl, H. C., & Clancy, R. F. *Global Engineering Ethics.* Butterworth-Heinemann, 2017; and course handout, "Luegenbiehl Framework Steps 9 and 10."
-- National Transportation Safety Board. *Assumptions Used in the Safety Assessment Process and the Effects of Multiple Alerts and Indications on Pilot Performance.* Safety Recommendation Report ASR-19-01, September 19, 2019.
-- PBS Frontline / The New York Times. *Boeing's Fatal Flaw.* 2021.
+- ASME. *Code of Ethics of Engineers* (Society Policy P-15.7).
+- FAA. "Boeing to Pay $6.6 Million in Penalties to FAA." February 25, 2021.
+- Luegenbiehl, H. C., & Clancy, R. F. *Global Engineering Ethics.* Butterworth-Heinemann, 2017.
+- NTSB. *Assumptions Used in the Safety Assessment Process and the Effects of Multiple Alerts and Indications on Pilot Performance.* ASR-19-01, September 19, 2019.
+- PBS Frontline. *Boeing's Fatal Flaw.* 2021.
 - U.S. Department of Justice. "Boeing Charged with 737 Max Fraud Conspiracy and Agrees to Pay over $2.5 Billion." January 7, 2021.
-- U.S. Department of Transportation, Office of Inspector General. *Timeline of Activities Leading to the Certification of the Boeing 737 MAX 8 Aircraft and Actions Taken After the October 2018 Lion Air Accident.* Report AV2020037, June 29, 2020.
-- U.S. Department of Transportation, Office of Inspector General. *Weaknesses in FAA's Certification and Delegation Processes Hindered Its Oversight of the 737 MAX 8.* February 23, 2021.
-- U.S. House Committee on Transportation and Infrastructure. *The Design, Development & Certification of the Boeing 737 MAX.* Final Committee Report, September 2020.
+- U.S. DOT Office of Inspector General. *Timeline of Activities Leading to the Certification of the Boeing 737 MAX 8 Aircraft.* AV2020037, June 29, 2020.
+- U.S. DOT Office of Inspector General. *Weaknesses in FAA's Certification and Delegation Processes Hindered Its Oversight of the 737 MAX 8.* February 23, 2021.
+- U.S. House Committee on Transportation and Infrastructure. *The Design, Development & Certification of the Boeing 737 MAX.* September 2020.
 - Yates, J., & Murphy, C. N. *Engineering Rules: Global Standard Setting since 1880.* Johns Hopkins University Press, 2019.
